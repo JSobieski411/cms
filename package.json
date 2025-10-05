@@ -1,0 +1,93 @@
+{
+  "name": "cognitive-macro-system",
+  "displayName": "Cognitive Macro System",
+  "description": "Advanced AI-assisted workflow automation with split mode and session reflection",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:cognitive-macro.splt",
+    "onCommand:cognitive-macro.reflectSession",
+    "onCommand:cognitive-macro.defineMacro",
+    "onCommand:cognitive-macro.listMacros"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cognitive-macro.splt",
+        "title": "Split Mode - Start user/AI interaction loop"
+      },
+      {
+        "command": "cognitive-macro.reflectSession",
+        "title": "Reflect Session - Show session analytics and insights"
+      },
+      {
+        "command": "cognitive-macro.defineMacro",
+        "title": "Define Macro - Create a new cognitive macro"
+      },
+      {
+        "command": "cognitive-macro.listMacros",
+        "title": "List Macros - Show all available macros"
+      },
+      {
+        "command": "cognitive-macro.continueAI",
+        "title": "Continue AI - Provide feedback to continue AI stream"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "cognitive-macro.splt",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "cognitive-macro.reflectSession"
+        },
+        {
+          "command": "cognitive-macro.defineMacro"
+        },
+        {
+          "command": "cognitive-macro.listMacros"
+        },
+        {
+          "command": "cognitive-macro.continueAI",
+          "when": "cognitive-macro:hasPendingAI"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Cognitive Macro System",
+      "properties": {
+        "cognitive-macro.enableSystemSplit": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable system-wide split mode for all interactions"
+        },
+        "cognitive-macro.autoReflect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show session reflection after macro executions"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "16.x",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0"
+  }
+}
+
